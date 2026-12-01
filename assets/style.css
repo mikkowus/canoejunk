@@ -24,8 +24,9 @@ img.graph{max-width:100%;height:auto;border:1px solid var(--line)}
 iframe.embed{width:100%;border:1px solid var(--line)}
 table.levels{border-collapse:collapse;margin:10px 0}
 table.levels td,table.levels th{border:1px solid var(--line);padding:5px 14px;text-align:left}
+.menu-btn{display:none;width:100%;background:var(--side);border:none;border-bottom:1px solid var(--line);padding:12px 20px;font-size:16px;font-family:inherit;text-align:left;cursor:pointer}
 footer{border-top:1px solid var(--line);color:#666;font-size:14px;padding:16px 24px;text-align:center}
 input[type=text]{font-size:16px;padding:6px;margin:4px 0;width:260px}
 textarea{width:260px;height:70px;font-size:16px;padding:6px}
 button,input[type=button]{font-size:16px;padding:6px 16px;cursor:pointer}
-@media(max-width:760px){.wrap{flex-direction:column}nav{flex:none;border-right:none;border-bottom:1px solid var(--line)}header .site{font-size:30px}main{padding:18px}}
+@media(max-width:760px){.wrap{flex-direction:column}.menu-btn{display:block}nav{flex:none;border-right:none;border-bottom:1px solid var(--line);display:none}nav.open{display:block}header .site{font-size:30px}main{padding:18px}}

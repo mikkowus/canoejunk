@@ -10,7 +10,8 @@
 <body>
 <header><div class="site">MIKKOWUS</div><div class="sub">CANOEJUNK.COM</div></header>
 <div class="wrap">
-<nav>
+<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
+<nav id="site-nav">
 <a href="index.html">Home</a>
 <a href="paddle-spot-picker.html">paddle spot picker</a>
 <a href="game.html">game</a>
@@ -47,5 +48,12 @@
 </main>
 </div>
 <footer>CanoeJunk · <a href="contact.html">Get in touch with us</a></footer>
+<script>
+document.getElementById('menu-btn').addEventListener('click', function(){
+  var nav = document.getElementById('site-nav');
+  var open = nav.classList.toggle('open');
+  this.setAttribute('aria-expanded', open);
+});
+</script>
 </body>
 </html>
