@@ -63,10 +63,12 @@
 <iframe class="embed" height="220" loading="lazy" src="https://embed.windy.com/embed.html?type=forecast&amp;location=coordinates&amp;detail=true&amp;detailLat=42.439603901&amp;detailLon=-76.4968019&amp;metricTemp=°F&amp;metricRain=in&amp;metricWind=mph" title="Windy forecast"></iframe>
 
 <h2 class="subhead">Tioughnioga River at Cortland graph</h2>
-<img class="graph" loading="lazy" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=01509000&amp;parm_cd=00065" width="576" height="400" alt="USGS water-data graph for the Tioughnioga River at Cortland">
+<div class="gage-graph" id="graph-tio">Loading graph&hellip;</div>
+<script>loadGraph('graph-tio', '01509000', 7, 5, 3.5);</script>
 
 <h2 class="subhead">Owasco Inlet water level graph</h2>
-<img class="graph" loading="lazy" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=04235299&amp;parm_cd=00065" width="576" height="400" alt="USGS water-data graph for Owasco Inlet">
+<div class="gage-graph" id="graph-owasco">Loading graph&hellip;</div>
+<script>loadGraph('graph-owasco', '04235299', 7);</script>
 
 <h2 class="subhead">Snow cams</h2>
 <ul class="links">

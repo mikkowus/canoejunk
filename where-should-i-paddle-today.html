@@ -57,7 +57,8 @@
 <h2>Wind map</h2>
 <iframe class="embed" loading="lazy" height="450" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=mph&zoom=9&overlay=wind&product=ecmwf&level=surface&lat=42.624&lon=-76.273&detailLat=42.47310984904908&detailLon=-76.51977539062501&marker=true&message=true" title="Windy map"></iframe>
 <h2>Susquehanna River at Unadilla water level graph</h2>
-<img class="graph" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=01500500&parm_cd=00065" width="576" height="400" alt="USGS water-data graph for site 01500500">
+<div class="gage-graph" id="graph-unadilla">Loading graph&hellip;</div>
+<script>loadGraph('graph-unadilla', '01500500', 7);</script>
 <h2>Links</h2>
 <ul class="links">
 <li><a href="https://www.windy.com/42.460/-76.513?42.457,-76.498,14">windy.com</a></li>

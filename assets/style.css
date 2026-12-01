@@ -312,3 +312,20 @@ details.menu > summary:hover { border-color: var(--heading); }
   border-left: 3px solid var(--heading);
   padding-left: 13px;
 }
+
+/* Live gage graphs */
+.gage-graph {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 10px 4px;
+  margin: 10px 0;
+  min-height: 80px;
+}
+.gage-graph svg { display: block; width: 100%; height: auto; }
+.g-grid { stroke: var(--border); stroke-width: 1; }
+.g-lab { fill: var(--muted); font-size: 12px; font-family: inherit; }
+.g-line { fill: none; stroke: var(--heading); stroke-width: 2.5; stroke-linejoin: round; }
+.g-dot { fill: var(--heading); }
+.g-band { fill: var(--good); opacity: 0.12; }
+.graph-msg { margin: 4px 4px 6px; font-size: 0.85rem; color: var(--muted); }
