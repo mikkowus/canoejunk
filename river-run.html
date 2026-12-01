@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>River Run</title>
+<style>
+body{
+    margin:0;
+    background:#222;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+canvas{
+    border:4px solid #222;
+    background:#4cb7ff;
+    box-shadow:0 0 20px black;
+}
+</style>
+</head>
+<body>
+
+<canvas id="game" width="450" height="700"></canvas>
+
+<script>
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const river = {
+    left:70,
+    right:380
+};
+
+let moveLeft = false;
+let moveRight = false;
+
+// Keyboard
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "ArrowLeft" || e.key === "a")
+        moveLeft = true;
+
+    if (e.key === "ArrowRight" || e.key === "d")
+        moveRight = true;
+
+    if (gameOver && e.key === " ")
+        restart();
+
+});
+
+document.addEventListener("keyup", (e) => {
+
+    if (e.key === "ArrowLeft" || e.key === "a")
+        moveLeft = false;
+
+    if (e.key === "ArrowRight" || e.key === "d")
+        moveRight = false;
+
+});
+
+
+// Mouse + Touch Controls
+
+function updatePointer(clientX) {
+
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+
+    moveLeft = false;
+    moveRight = false;
+
+    if (x < rect.width / 2)
+        moveLeft = true;
+    else
+        moveRight = true;
+
+}
+
+function clearPointer() {
+    moveLeft = false;
+    moveRight = false;
+}
+
+// Touch
+canvas.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    updatePointer(e.touches[0].clientX);
+}, { passive:false });
+
+canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    updatePointer(e.touches[0].clientX);
+}, { passive:false });
+
+canvas.addEventListener("touchend", clearPointer);
+canvas.addEventListener("touchcancel", clearPointer);
+
+// Mouse
+canvas.addEventListener("mousedown", (e) => {
+    updatePointer(e.clientX);
+});
+
+canvas.addEventListener("mousemove", (e) => {
+    if (e.buttons)
+        updatePointer(e.clientX);
+});
+
+window.addEventListener("mouseup", clearPointer);
+
+
+canvas.addEventListener("click", () => {
+    if (gameOver)
+        restart();
+});
+
+canvas.addEventListener("touchstart", () => {
+    if (gameOver)
+        restart();
+}, { passive:true });
+
+
+
+
+
+
+
+let player;
+let obstacles;
+let score;
+let speed;
+let spawnTimer;
+let gameOver;
+
+function restart(){
+
+player={
+    x:225,
+    y:600,
+    width:30,
+    height:60
+};
+
+obstacles=[];
+score=0;
+speed=2;
+spawnTimer=0;
+gameOver=false;
+
+}
+
+restart();
+
+function spawnObstacle(){
+
+const type=Math.random()<0.5?"log":"rock";
+
+if(type==="log"){
+
+const width=80+Math.random()*80;
+
+obstacles.push({
+    type,
+    x:river.left+Math.random()*(river.right-river.left-width),
+    y:-50,
+    width,
+    height:25
+});
+
+}else{
+
+const size=30+Math.random()*20;
+
+obstacles.push({
+    type,
+    x:river.left+Math.random()*(river.right-river.left-size),
+    y:-50,
+    width:size,
+    height:size
+});
+
+}
+
+}
+
+function update(){
+
+if(gameOver) return;
+
+if(moveLeft)
+    player.x -= 5;
+
+if(moveRight)
+    player.x += 5;
+
+player.x=Math.max(river.left+player.width/2,
+Math.min(river.right-player.width/2,player.x));
+
+spawnTimer++;
+
+if(spawnTimer>60-Math.min(speed*2,20)){
+    spawnObstacle();
+    spawnTimer=0;
+}
+
+speed+=0.0003;
+
+for(let i=obstacles.length-1;i>=0;i--){
+
+    let o=obstacles[i];
+
+    o.y+=speed;
+
+    if(o.y>canvas.height+100)
+        obstacles.splice(i,1);
+
+    if(
+        player.x-player.width/2<o.x+o.width &&
+        player.x+player.width/2>o.x &&
+        player.y-player.height/2<o.y+o.height &&
+        player.y+player.height/2>o.y
+    ){
+        gameOver=true;
+    }
+
+}
+
+score+=0.05;
+
+}
+
+function drawRiver(){
+
+ctx.fillStyle="#58c5ff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#2f8c3f";
+ctx.fillRect(0,0,river.left,canvas.height);
+ctx.fillRect(river.right,0,canvas.width-river.right,canvas.height);
+
+// moving water streaks
+ctx.strokeStyle="rgba(255,255,255,.15)";
+
+for(let i=0;i<20;i++){
+
+    let y=(i*40+(performance.now()/15)%40);
+
+    ctx.beginPath();
+    ctx.moveTo(river.left+20,y);
+    ctx.lineTo(river.right-20,y+20);
+    ctx.stroke();
+
+}
+
+}
+
+function drawPlayer(){
+
+ctx.save();
+
+ctx.translate(player.x,player.y);
+
+// paddle
+
+ctx.fillStyle="#8B4513";
+ctx.fillRect(15,-20,4,45);
+
+// canoe
+
+ctx.fillStyle="#c76d2d";
+
+ctx.beginPath();
+
+ctx.moveTo(0,-30);
+ctx.lineTo(15,-15);
+ctx.lineTo(15,15);
+ctx.lineTo(0,30);
+ctx.lineTo(-15,15);
+ctx.lineTo(-15,-15);
+
+ctx.closePath();
+ctx.fill();
+
+ctx.restore();
+
+}
+
+function drawObstacle(o){
+
+if(o.type==="log"){
+
+ctx.fillStyle="#6b3e19";
+
+ctx.beginPath();
+ctx.roundRect(o.x,o.y,o.width,o.height,10);
+ctx.fill();
+
+}else{
+
+ctx.fillStyle="#777";
+
+ctx.beginPath();
+ctx.arc(
+o.x+o.width/2,
+o.y+o.height/2,
+o.width/2,
+0,
+Math.PI*2
+);
+ctx.fill();
+
+}
+
+}
+
+function draw(){
+
+drawRiver();
+
+for(let o of obstacles)
+    drawObstacle(o);
+
+drawPlayer();
+
+ctx.fillStyle="white";
+ctx.font="24px Arial";
+ctx.fillText("Score: "+Math.floor(score),20,35);
+
+if(gameOver){
+
+ctx.fillStyle="rgba(0,0,0,.6)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+ctx.textAlign="center";
+
+ctx.font="48px Arial";
+ctx.fillText("Crashed!",225,280);
+
+ctx.font="28px Arial";
+ctx.fillText("Score: "+Math.floor(score),225,340);
+
+ctx.font="22px Arial";
+ctx.fillText("Tap or Press SPACE",225,410);
+
+ctx.textAlign="left";
+
+}
+
+}
+
+function loop(){
+
+update();
+draw();
+
+requestAnimationFrame(loop);
+
+}
+
+loop();
+
+</script>
+
+</body>
+</html>
