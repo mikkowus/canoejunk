@@ -3,80 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home · CanoeJunk</title>
+<title>CanoeJunk · Paddling resources, races &amp; river gages</title>
+<meta name="description" content="Paddling resources, race pages and live river gages from mikkowus.">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/gage.js"></script>
 </head>
 <body>
-<header><div class="site">MIKKOWUS</div><div class="sub">CANOEJUNK.COM</div></header>
-<div class="wrap">
-<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
-<nav id="site-nav">
-<a href="index.html" class="active">Home</a>
-<a href="paddle-spot-picker.html">paddle spot picker</a>
-<a href="game.html">game</a>
-<a href="shawi.html">Shawi</a>
-<a href="3d-printable-canoe-parts.html">3d Printable Canoe Parts</a>
-<a href="where-should-i-paddle-today.html">where should I paddle today?</a>
-<a href="general-clinton-canoe-regatta.html">General Clinton Canoe Regatta</a>
-<a href="ausable-river-canoe-marathon.html">Ausable River Canoe Marathon</a>
-<a href="classique-de-canots-quebec.html">Classique de canots Quebec</a>
-<a href="adk-90-miler.html">ADK 90 miler</a>
-<a href="random-helpful-math.html">Random helpful math</a>
-<a href="projects.html">Projects</a>
-<a href="cannonball.html">cannonball</a>
-<a href="yukon_1000.html">Yukon_1000</a>
-<a href="other-races-and-river-trip-resources.html">Other races and river trip resources</a>
-<a href="cross-country-skiing.html">Cross Country Skiing</a>
-<a href="fire-towers.html">Fire Towers</a>
-<a href="nordic-skating.html">nordic skating</a>
-<a href="contact.html">Contact</a>
-</nav>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="index.html">CanoeJunk</a>
+<a class="back" href="contact.html">Contact</a>
+</div></header>
+
 <main>
+<header class="home-header">
 <h1>Mikkowus</h1>
+<p>Paddling resources, race pages and river gages. Welcome! Hopefully you will find something useful here.</p>
+</header>
 
-<p>Welcome! Hopefully you will find something useful here</p>
-
+<section class="paddle">
+<h2>Right now</h2>
 <div class="card">
-<h2><a href="https://waterdata.usgs.gov/monitoring-location/01509000/#parameterCode=00065&period=P3D&showMedian=false">Water level on the Tioughnioga river in Cortland</a></h2>
-<p>The best water level is between 3.5 and 5 ft. At 4 ft the river is really nice to paddle. Under 3 ft its not that great.</p>
+<h2><a href="https://waterdata.usgs.gov/monitoring-location/01509000/#parameterCode=00065&amp;period=P3D&amp;showMedian=false">Tioughnioga River at Cortland</a></h2>
+<p>The best water level is between 3.5 and 5 ft. At 4 ft the river is really nice to paddle. Under 3 ft it's not that great.</p>
 <div class="gage" id="gage-tio">Loading gage data&hellip;</div>
 </div>
 <script>loadGage('gage-tio', '01509000', 4.0, 3.5);</script>
-<img class="graph" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=01509000&parm_cd=00065" width="576" height="400" alt="USGS water-data graph for the Tioughnioga River at Cortland">
+</section>
 
-<h2>Snow cam</h2>
+<section class="paddle">
+<h2>Paddling</h2>
+<div class="tiles">
+<a class="featured" href="where-should-i-paddle-today.html">
+<strong>Where should I paddle today?</strong>
+<span>Live water levels for Cortland and Moravia, wind map and weather cams.</span>
+</a>
+<a href="paddle-spot-picker.html">
+<strong>Paddle spot picker</strong>
+<span>Weather and water data map</span>
+</a>
+<a href="game.html">
+<strong>River Run game</strong>
+<span>Dodge logs and rocks in your canoe</span>
+</a>
+<a href="3d-printable-canoe-parts.html">
+<strong>3D printable canoe parts</strong>
+<span>Seat spacer / riser files</span>
+</a>
+<a href="random-helpful-math.html">
+<strong>Random helpful math</strong>
+<span>Quick calculator</span>
+</a>
+</div>
+</section>
+
+<section class="race">
+<h2>Races</h2>
+<div class="tiles">
+<a href="general-clinton-canoe-regatta.html">
+<strong>General Clinton Canoe Regatta</strong>
+<span>Live Unadilla gage, race-day levels, pit spots</span>
+</a>
+<a href="ausable-river-canoe-marathon.html">
+<strong>Ausable River Canoe Marathon</strong>
+<span>GPS tracks and pit plan</span>
+</a>
+<a href="classique-de-canots-quebec.html">
+<strong>Classique de canots Quebec</strong>
+<span>Pit plan spreadsheet</span>
+</a>
+<a href="shawi.html">
+<strong>Shawi</strong>
+<span>Shawinigan &amp; Trois-Rivières cams, weather, wind</span>
+</a>
+<a href="adk-90-miler.html">
+<strong>ADK 90 miler</strong>
+<span>Coming soon</span>
+</a>
+<a href="cannonball.html">
+<strong>Cannonball</strong>
+<span>GPS tracks, portages and pit spots</span>
+</a>
+<a href="yukon_1000.html">
+<strong>Yukon 1000</strong>
+<span>Race files folder</span>
+</a>
+<a href="other-races-and-river-trip-resources.html">
+<strong>Other races &amp; river trips</strong>
+<span>Long-distance races and trip resources</span>
+</a>
+</div>
+</section>
+
+<section class="winter">
+<h2>Winter &amp; outdoors</h2>
+<div class="tiles">
+<a href="cross-country-skiing.html">
+<strong>Cross country skiing</strong>
+<span>Local spots, snow forecasts and cams</span>
+</a>
+<a href="nordic-skating.html">
+<strong>Nordic skating</strong>
+<span>Finding ice by satellite</span>
+</a>
+<a href="fire-towers.html">
+<strong>Fire towers</strong>
+<span>NY, Catskills, ADK and nearby lists</span>
+</a>
+</div>
+</section>
+
+<section class="more">
+<h2>Conditions</h2>
+<h2 class="subhead">Wind</h2>
+<iframe class="embed" height="380" loading="lazy" src="https://embed.windy.com/embed.html?type=map&amp;location=coordinates&amp;metricRain=in&amp;metricTemp=°F&amp;metricWind=mph&amp;zoom=10&amp;overlay=wind&amp;product=ecmwf&amp;level=surface&amp;lat=42.763&amp;lon=-76.332&amp;detailLat=42.763&amp;detailLon=-76.266&amp;marker=true&amp;message=true" title="Windy map"></iframe>
+<iframe class="embed" height="220" loading="lazy" src="https://embed.windy.com/embed.html?type=forecast&amp;location=coordinates&amp;detail=true&amp;detailLat=42.439603901&amp;detailLon=-76.4968019&amp;metricTemp=°F&amp;metricRain=in&amp;metricWind=mph" title="Windy forecast"></iframe>
+
+<h2 class="subhead">Tioughnioga River at Cortland graph</h2>
+<img class="graph" loading="lazy" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=01509000&amp;parm_cd=00065" width="576" height="400" alt="USGS water-data graph for the Tioughnioga River at Cortland">
+
+<h2 class="subhead">Owasco Inlet water level graph</h2>
+<img class="graph" loading="lazy" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=04235299&amp;parm_cd=00065" width="576" height="400" alt="USGS water-data graph for Owasco Inlet">
+
+<h2 class="subhead">Snow cams</h2>
 <ul class="links">
 <li><a href="https://www.northernchateau.com/w/webcam6.html">Snow cam Winona State Forest</a></li>
-<li><a href="https://www.gotsnowcams.com/gotsnowcams.htm">https://www.gotsnowcams.com/gotsnowcams.htm</a></li>
+<li><a href="https://www.gotsnowcams.com/gotsnowcams.htm">gotsnowcams.com</a></li>
 </ul>
+</section>
 
-<h2>Wind</h2>
-<iframe class="embed" height="420" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=in&metricTemp=°F&metricWind=mph&zoom=10&overlay=wind&product=ecmwf&level=surface&lat=42.763&lon=-76.332&detailLat=42.763&detailLon=-76.266&marker=true&message=true" title="Windy map"></iframe>
-<iframe class="embed" height="220" src="https://embed.windy.com/embed.html?type=forecast&location=coordinates&detail=true&detailLat=42.439603901&detailLon=-76.4968019&metricTemp=°F&metricRain=in&metricWind=mph" title="Windy forecast"></iframe>
-
-<h2>Owasco Inlet water level graph</h2>
-<img class="graph" src="https://waterdata.usgs.gov/nwisweb/graph?site_no=04235299&parm_cd=00065" width="576" height="400" alt="USGS water-data graph for Owasco Inlet">
-
-<h2>Donate</h2>
-<p><a href="https://venmo.com/M-Swimmer?txn=pay&amount=5.00">Donate via Venmo</a></p>
-<p><a href="https://www.paypal.com/donate/?hosted_button_id=BCDRTJAQXG9S2">Donate via paypal!!</a></p>
-<form action="https://www.paypal.com/donate" method="post" target="_top">
-<input type="hidden" name="hosted_button_id" value="BCDRTJAQXG9S2">
-<input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button">
-</form>
-
-<h2>Random Text here</h2>
-
-</main>
+<section class="more">
+<h2>More</h2>
+<div class="tiles">
+<a href="projects.html">
+<strong>Projects</strong>
+<span>Things in the works</span>
+</a>
+<a href="contact.html">
+<strong>Contact</strong>
+<span>Questions, comments, suggestions</span>
+</a>
 </div>
-<footer>CanoeJunk · <a href="contact.html">Get in touch with us</a></footer>
-<script>
-document.getElementById('menu-btn').addEventListener('click', function(){
-  var nav = document.getElementById('site-nav');
-  var open = nav.classList.toggle('open');
-  this.setAttribute('aria-expanded', open);
-});
-</script>
+</section>
+
+<section class="more">
+<h2>Donate</h2>
+<div class="donate">
+<a class="btn" href="https://venmo.com/M-Swimmer?txn=pay&amp;amount=5.00">Donate via Venmo</a>
+<a class="btn" href="https://www.paypal.com/donate/?hosted_button_id=BCDRTJAQXG9S2">Donate via PayPal</a>
+</div>
+</section>
+</main>
+
+<footer>CanoeJunk · <a href="contact.html">Get in touch</a></footer>
 </body>
 </html>

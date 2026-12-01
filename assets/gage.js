@@ -12,7 +12,7 @@ function loadGage(id, site, good, ok) {
         var when = new Date(last.dateTime).toLocaleString();
         var style = '';
         if (good !== null && good !== undefined) {
-          var c = v >= good ? '#1a7f37' : (v >= ok ? '#b58900' : '#c0392b');
+          var c = v >= good ? 'var(--good)' : (v >= ok ? 'var(--ok)' : 'var(--bad)');
           style = ' style="color:' + c + '"';
         }
         el.innerHTML = '<span' + style + '>Gage height: <strong>' + v.toFixed(2) + ' ft</strong></span><br><small>as of ' + when + '</small>';

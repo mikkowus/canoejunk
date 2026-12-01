@@ -1,32 +1,263 @@
+/* CanoeJunk — card layout in the style of mikkowus.com, built phone-first */
+:root {
+  --bg: #f3f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --heading: #0f4c81;
+  --link: #0f62b0;
+  --paddle: #dc2626;
+  --race: #ea580c;
+  --winter: #0891b2;
+  --more: #2563eb;
+  --good: #15803d;
+  --ok: #b45309;
+  --bad: #dc2626;
+  --accent: var(--heading);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --heading: #7dd3fc;
+    --link: #7dd3fc;
+    --paddle: #f87171;
+    --race: #fb923c;
+    --winter: #22d3ee;
+    --more: #60a5fa;
+    --good: #4ade80;
+    --ok: #fbbf24;
+    --bad: #f87171;
+  }
+}
 
-:root{--ink:#1a1a1a;--accent:#c8102e;--banner:#0d1526;--side:#f4f4f5;--line:#ddd}
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:#fff;line-height:1.55}
-header{background:var(--banner);background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:14px 14px;color:#fff;padding:30px 24px 20px;border-bottom:5px solid var(--accent)}
-header .site{font-size:40px;letter-spacing:3px;font-weight:bold}
-header .sub{color:#b9c4d6;font-size:14px;letter-spacing:1px}
-.wrap{display:flex;max-width:1200px;margin:0 auto}
-nav{flex:0 0 250px;background:var(--side);padding:18px 0;border-right:1px solid var(--line)}
-nav a{display:block;padding:7px 20px;color:var(--ink);text-decoration:none;font-size:15px}
-nav a:hover{background:#e8e8ea}
-nav a.active{border-left:4px solid var(--accent);background:#fff;font-weight:bold;padding-left:16px}
-main{flex:1;padding:24px 28px 40px;min-width:0}
-h1{font-size:30px;margin:4px 0 14px;border-bottom:3px solid var(--accent);padding-bottom:6px}
-h2{font-size:21px;margin:26px 0 8px}
-a{color:#0b5394}
-ul.links{list-style:none;padding:0}
-ul.links li{margin:9px 0}
-ul.links a{font-size:17px}
-.card{border:1px solid var(--line);border-left:5px solid var(--accent);padding:14px 18px;margin:18px 0;background:#fcfcfd}
-.gage{font-size:19px;margin-top:6px}
-.gage small{color:#555}
-img.graph{max-width:100%;height:auto;border:1px solid var(--line)}
-iframe.embed{width:100%;border:1px solid var(--line)}
-table.levels{border-collapse:collapse;margin:10px 0}
-table.levels td,table.levels th{border:1px solid var(--line);padding:5px 14px;text-align:left}
-.menu-btn{display:none;width:100%;background:var(--side);border:none;border-bottom:1px solid var(--line);padding:12px 20px;font-size:16px;font-family:inherit;text-align:left;cursor:pointer}
-footer{border-top:1px solid var(--line);color:#666;font-size:14px;padding:16px 24px;text-align:center}
-input[type=text]{font-size:16px;padding:6px;margin:4px 0;width:260px}
-textarea{width:260px;height:70px;font-size:16px;padding:6px}
-button,input[type=button]{font-size:16px;padding:6px 16px;cursor:pointer}
-@media(max-width:760px){.wrap{flex-direction:column}.menu-btn{display:block}nav{flex:none;border-right:none;border-bottom:1px solid var(--line);display:none}nav.open{display:block}header .site{font-size:30px}main{padding:18px}}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+a { color: var(--link); }
+img, iframe, table { max-width: 100%; }
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--heading);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.back {
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.back:hover, .back:focus-visible { border-color: var(--heading); }
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+.home-header { margin-bottom: 28px; }
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--heading);
+}
+.home-header p, .lede { margin: 0; color: var(--muted); }
+h2 { font-size: 1.15rem; margin: 26px 0 10px; }
+
+/* Section labels and card grid (homepage) */
+section { margin-bottom: 30px; }
+section > h2.subhead {
+  margin: 18px 0 8px;
+  font-size: 1.05rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+}
+section > h2:not(.subhead) {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.tiles a {
+  display: block;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.tiles a:hover, .tiles a:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+.tiles strong { display: block; color: var(--accent); }
+.tiles span { font-size: 0.9rem; color: var(--muted); }
+.tiles .featured { grid-column: 1 / -1; }
+.paddle { --accent: var(--paddle); }
+.race { --accent: var(--race); }
+.winter { --accent: var(--winter); }
+.more { --accent: var(--more); }
+
+/* Content cards (gages, etc.) */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.card h2 a { text-decoration: none; }
+.card p { margin: 6px 0; }
+.gage { font-size: 1.15rem; margin-top: 8px; }
+.gage small { color: var(--muted); font-size: 0.85rem; }
+
+/* Link lists on inner pages: big, tappable rows */
+ul.links {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+ul.links li {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+ul.links li:first-child { border-top: none; }
+ul.links a { font-size: 1rem; }
+
+/* Media */
+img.graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  margin: 10px 0;
+}
+iframe.embed {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 10px 0;
+  background: var(--card);
+}
+iframe.embed.game {
+  height: auto;
+  aspect-ratio: 450 / 710;
+  max-height: 85vh;
+  max-width: 470px;
+  margin: 10px auto;
+}
+
+/* Tables scroll sideways on small screens instead of overflowing */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.levels {
+  border-collapse: collapse;
+  margin: 10px 0;
+  background: var(--card);
+  min-width: 260px;
+}
+table.levels td, table.levels th {
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  text-align: left;
+}
+
+/* Forms */
+input[type=text], textarea {
+  font: inherit;
+  font-size: 16px; /* stops iOS zooming in on focus */
+  padding: 10px;
+  margin: 4px 0;
+  width: 100%;
+  max-width: 320px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+}
+textarea { height: 80px; }
+button, input[type=button] {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--heading);
+  background: var(--heading);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.donate { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.donate a.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  text-decoration: none;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 18px 16px 28px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  main { padding-top: 20px; }
+}
