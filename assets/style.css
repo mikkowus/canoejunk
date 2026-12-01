@@ -261,3 +261,54 @@ footer {
   h1 { font-size: 1.6rem; }
   main { padding-top: 20px; }
 }
+
+/* Pages dropdown in the top bar */
+.topbar-inner { position: relative; }
+details.menu > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  user-select: none;
+  white-space: nowrap;
+}
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu[open] > summary,
+details.menu > summary:hover { border-color: var(--heading); }
+.menu-panel {
+  position: absolute;
+  right: 16px;
+  top: calc(100% + 6px);
+  width: min(320px, calc(100vw - 32px));
+  max-height: 75vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  padding: 6px 0 10px;
+}
+.menu-group {
+  margin: 10px 16px 4px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.menu-panel a {
+  display: block;
+  padding: 10px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.menu-panel a:hover, .menu-panel a:focus-visible { background: var(--bg); }
+.menu-panel a[aria-current="page"] {
+  color: var(--heading);
+  font-weight: 600;
+  border-left: 3px solid var(--heading);
+  padding-left: 13px;
+}
