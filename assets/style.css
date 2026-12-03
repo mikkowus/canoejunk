@@ -329,3 +329,15 @@ details.menu > summary:hover { border-color: var(--heading); }
 .g-dot { fill: var(--heading); }
 .g-band { fill: var(--good); opacity: 0.12; }
 .graph-msg { margin: 4px 4px 6px; font-size: 0.85rem; color: var(--muted); }
+
+/* Buy Me a Coffee widget defaults to a fixed floating button; pin it inline in the topbar instead */
+.bmc-btn-container {
+  position: static !important;
+  display: inline-flex !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  transform: scale(0.7) !important;
+  transform-origin: left center !important;
+}
