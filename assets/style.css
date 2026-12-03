@@ -338,6 +338,6 @@ details.menu > summary:hover { border-color: var(--heading); }
   height: auto !important;
   margin: 0 !important;
   box-shadow: none !important;
-  transform: scale(0.7) !important;
+  transform: scale(0.5) !important;
   transform-origin: left center !important;
 }
