@@ -220,6 +220,26 @@ iframe.embed.game {
 .g-band { fill: var(--good); opacity: 0.12; }
 .graph-msg { margin: 4px 4px 6px; font-size: 14px; color: var(--muted); }
 
+/* small pill under a gage that opens that river on the paddle map (same shape as the mikkowus.com button) */
+.map-row { margin: 6px 0 4px; }
+.map-pill {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: #212121;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.15s;
+}
+.map-pill:hover, .map-pill:focus-visible { background: var(--red); color: #fff; }
+.map-pill:active { transform: translateY(1px); }
+[id] { scroll-margin-top: 12px; }
+@media (max-width: 860px) { [id] { scroll-margin-top: 72px; } }
+
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; align-items: start; }
 
 /* Tables scroll sideways on small screens */

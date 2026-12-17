@@ -53,13 +53,14 @@
 <!-- content -->
 <p class="welcome">Welcome! Hopefully you will find something useful here</p>
 
-<div class="card">
+<div class="card" id="tioughnioga">
 <h2><a href="https://waterdata.usgs.gov/monitoring-location/USGS-01509000/#parameterCode=00065&amp;period=P3D">Water level on the Tioughnioga river in Cortland</a></h2>
 <p>The best water level is between 3.5 and 5 ft. At 4 ft the river is really nice to paddle. Under 3 ft its not that great.</p>
 <div class="gage" id="gage-tio">Loading gage data&hellip;</div>
 <script>loadGage('gage-tio', '01509000', 4.0, 3.5);</script>
 <div class="gage-graph" id="graph-tio">Loading graph&hellip;</div>
 <script>loadGraph('graph-tio', '01509000', 7, 5, 3.5);</script>
+<p class="map-row"><a class="map-pill" href="https://mikkowus.com/paddle-map/?gauge=01509000">paddle map &#x2197;</a></p>
 </div>
 
 <h2>Donate</h2>
@@ -81,12 +82,13 @@
 </ul>
 
 <div class="two-col">
-<div>
+<div id="owasco-inlet">
 <h2><a href="https://waterdata.usgs.gov/monitoring-location/USGS-04235299/#parameterCode=00065&amp;period=P7D">Owasco Inlet water level</a></h2>
 <div class="gage" id="gage-owasco-inlet">Loading gage data&hellip;</div>
 <script>loadGage('gage-owasco-inlet', '04235299');</script>
 <div class="gage-graph" id="graph-owasco-inlet">Loading graph&hellip;</div>
 <script>loadGraph('graph-owasco-inlet', '04235299', 7);</script>
+<p class="map-row"><a class="map-pill" href="https://mikkowus.com/paddle-map/?gauge=04235299">paddle map &#x2197;</a></p>
 </div>
 <div>
 <h2>Wind forecast</h2>
@@ -94,13 +96,14 @@
 </div>
 </div>
 
-<div class="card">
+<div class="card" id="owasco-lake">
 <h2><a href="https://waterdata.usgs.gov/monitoring-location/USGS-04235396/#parameterCode=62614&amp;period=P3D">Water level on Owasco Lake at Auburn</a></h2>
 <p>This is the lake itself (surface elevation, NGVD29), not the inlet or outlet gages. Full pool is about 712 ft.</p>
 <div class="gage" id="gage-owasco-lake">Loading gage data&hellip;</div>
 <script>loadGage('gage-owasco-lake', '04235396', null, null, '62614', 'Lake elevation');</script>
 <div class="gage-graph" id="graph-owasco-lake">Loading graph&hellip;</div>
 <script>loadGraph('graph-owasco-lake', '04235396', 7, null, null, '62614');</script>
+<p class="map-row"><a class="map-pill" href="https://mikkowus.com/paddle-map/?lat=42.84&amp;lon=-76.51&amp;z=11">paddle map &#x2197;</a></p>
 </div>
 <!-- /content -->
 </main>
