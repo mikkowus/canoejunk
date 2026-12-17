@@ -135,6 +135,19 @@ img, iframe, table { max-width: 100%; }
   margin-top: 14px;
   background: var(--red);
 }
+.maps-link {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 24px;
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.maps-link:hover, .maps-link:focus-visible { background: #fff; color: #212121; }
 
 main {
   flex: 1;
@@ -278,6 +291,7 @@ footer a { color: var(--muted); }
   .banner.plain { min-height: 240px; }
   .banner h1 { font-size: 44px; }
   .banner .bar { height: 8px; }
+  .maps-link { margin-top: 22px; padding: 10px 16px; font-size: 15px; }
   main { padding: 30px 18px 40px; }
   h2 { font-size: 23px; }
   .two-col { grid-template-columns: 1fr; }

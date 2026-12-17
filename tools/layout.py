@@ -66,6 +66,7 @@ TEMPLATE = """<!DOCTYPE html>
 <header class="{hclass}">
 <h1>{banner}</h1>
 <span class="bar"></span>
+<a class="maps-link" href="https://mikkowus.com/">&#x1F5FA;&#xFE0F; Paddling &amp; Camping Maps at mikkowus.com &rarr;</a>
 </header>
 <main id="main">
 <!-- content -->
