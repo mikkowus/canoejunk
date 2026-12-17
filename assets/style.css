@@ -275,6 +275,7 @@ footer a { color: var(--muted); }
   body.menu-open { overflow: hidden; }
   .page { margin-left: 0; }
   .banner { min-height: 280px; padding: 70px 18px 44px; }
+  .banner.plain { min-height: 240px; }
   .banner h1 { font-size: 44px; }
   .banner .bar { height: 8px; }
   main { padding: 30px 18px 40px; }
